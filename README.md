@@ -21,7 +21,7 @@ A video game developed by [Hinterland Games](https://hinterlandgames.com/).**
 
 #### For this mod to work, ensure you have the following mods below:
 
-- **[Expanded Trading Framework](https://github.com/TLD-Mods/AfflictionComponent) - and it's dependencies. (Required)**
+- **[Expanded Trading Framework](https://github.com/EtherSystem/ExpandedTradingFramework) - and it's dependencies. (Required)**
 - **[Modcomponent](https://github.com/dommrogers/ModComponent) - and it's dependencies. (Required)**
 - **[ModSettings](https://github.com/DigitalzombieTLD/ModSettings/) (Required)**
 
