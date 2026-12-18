@@ -1,4 +1,6 @@
-﻿namespace SweetTreats
+﻿using UnityEngine.AddressableAssets;
+
+namespace SweetTreats
 {
     internal class SweetButtons
     {
@@ -70,6 +72,14 @@
                 || IsInList(gearName, AllowedDrinkItems)
                 || IsInList(gearName, SugarOnlyItems)
                 || IsInList(gearName, JamOnlyItems);
+        }
+
+        private static void RemoveItem(string gearName, int count)
+        {
+            Inventory inv = GameManager.GetInventoryComponent();
+            if (inv == null) return;
+
+            inv.RemoveGearFromInventory(gearName, count);
         }
 
         internal static void InitializeItemDescriptionPage(ItemDescriptionPage itemDescriptionPage)
@@ -169,10 +179,8 @@
             tempIngredientAmount = ingredientAmount;
 
             GameAudioManager.PlayGuiConfirm();
-            InterfaceManager.GetPanel<Panel_GenericProgressBar>().Launch(
-                Localization.Get("GAMEPLAY_ProgressBarSweeten"), 2f, 0f, 0f,
-                "", null, false, true,
-                new System.Action<bool, bool, float>(OnSweetenFinished));
+            InterfaceManager.GetPanel<Panel_GenericProgressBar>().Launch(Localization.Get("GAMEPLAY_ProgressBarSweeten"), 2f, 0f, 0f,
+                "", null, false, true, new System.Action<bool, bool, float>(OnSweetenFinished));
         }
 
         private static void OnSweetenFinished(bool success, bool playerCancel, float progress)
@@ -180,18 +188,18 @@
             if (!success || playerCancel) return;
 
             if (tempUseJam)
-                GameManager.GetInventoryComponent().RemoveGearFromInventory("GEAR_RosehipJam", tempIngredientAmount);
+                RemoveItem("GEAR_RosehipJam", tempIngredientAmount);
             else
-                GameManager.GetInventoryComponent().RemoveGearFromInventory("GEAR_SugarA", tempIngredientAmount);
+                RemoveItem("GEAR_SugarA", tempIngredientAmount);
 
             GearItem.Destroy(currentFoodItem);
 
             string sweetenedName = tempOriginalName + (tempUseJam ? "Jam" : "Sugar");
-            GearItem? sweetened = GearItem.InstantiateGearItem(sweetenedName);
+            GearItem? sweetened = Addressables.LoadAssetAsync<GameObject>(sweetenedName).WaitForCompletion().GetComponent<GearItem>();
             if (sweetened == null) return;
 
             sweetened.m_CurrentHP = tempCondition;
-            GameManager.GetPlayerManagerComponent().InstantiateItemInPlayerInventory(sweetened, tempStackCount);
+            GameManager.GetPlayerManagerComponent().InstantiateItemInPlayerInventoryFromPrefab(sweetened, tempStackCount, 1f, PlayerManager.InventoryInstantiateFlags.None);
 
             GearItem? inventoryItem = GameManager.GetInventoryComponent().GetBestGearItemWithName(sweetenedName);
             FoodItem? inventoryFood = inventoryItem?.GetComponent<FoodItem>();
