@@ -1,6 +1,0 @@
-﻿[assembly: AssemblyTitle("SweetTreats")]
-[assembly: AssemblyCopyright("Sm4rtBoyTom")]
-[assembly: AssemblyVersion("1.0.1")]
-[assembly: AssemblyFileVersion("1.0.1")]
-[assembly: MelonInfo(typeof(SweetTreats.Main), "SweetTreats", "1.0.1", "Sm4rtBoyTom", null)]
-[assembly: MelonGame("Hinterland", "TheLongDark")]
